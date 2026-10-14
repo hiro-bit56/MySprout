@@ -578,4 +578,7 @@ Rails.application.config.sorcery.configure do |config|
   # This line must come after the 'user config' block.
   # Define which model authenticates with sorcery.
   config.user_class = "User"
+
+  # redirect_back_or_toのメソッドがRailsと被るためRailsの方を使用する設定に
+  config.use_redirect_back_or_to_by_rails = true
 end

@@ -60,6 +60,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "pry-byebug"
+  gem "rspec-rails", "~> 8.0.0"
 end
 
 group :development do

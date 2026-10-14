@@ -8,7 +8,7 @@ class UserSessionsController < ApplicationController
     @user = login(params[:email], params[:password], params[:remember])
 
     if @user
-      redirect_back_or_to(homes_path, success: t('user_sessions.create.success'))
+      redirect_to_before_login_path(homes_path, success: t('user_sessions.create.success'))
     else
       flash.now[:alert] = t('user_sessions.create.alert')
       render :new, status: :unprocessable_entity
