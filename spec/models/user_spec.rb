@@ -32,14 +32,14 @@ RSpec.describe User, type: :model do
 
       it "重複の場合は無効" do
         user.save!
-        
+
         user2 = User.new(
           name: "テスト2",
           email: user.email,
           password: "pass12",
           password_confirmation: "pass12"
         )
-        
+
         expect(user2).not_to be_valid
       end
     end

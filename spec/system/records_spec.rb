@@ -159,8 +159,5 @@ RSpec.describe "Records", type: :system do
         expect(page).to have_text("記録に失敗しました。")
       end
     end
-
   end
-
-  
 end

@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-
   # Rails標準
   get "up" => "rails/health#show", as: :rails_health_check
 
@@ -8,17 +7,17 @@ Rails.application.routes.draw do
 
   # 管理画面
   namespace :admin do
-    get 'login' => 'user_sessions#new', as: :login
-    post 'login' => "user_sessions#create"
-    post 'logout' => 'user_sessions#destroy', as: :logout
+    get "login" => "user_sessions#new", as: :login
+    post "login" => "user_sessions#create"
+    post "logout" => "user_sessions#destroy", as: :logout
     resources :dashboards, only: %i[index]
   end
 
   # ユーザー登録＆ログイン
   resources :users, only: %i[new create]
-  get 'login' => 'user_sessions#new', as: :login
-  post 'login' => "user_sessions#create"
-  post 'logout' => 'user_sessions#destroy', as: :logout
+  get "login" => "user_sessions#new", as: :login
+  post "login" => "user_sessions#create"
+  post "logout" => "user_sessions#destroy", as: :logout
 
   # ホーム画面
   resources :homes, only: %i[index]
@@ -26,11 +25,11 @@ Rails.application.routes.draw do
 
   # 記録画面
   resources :mood_records, only: %i[new create edit update destroy]
-  
+
   # グラフ画面
   namespace :graph do
     resources :baces, only: %i[index]
-    post 'mood_month' => "moods#mood_month"
+    post "mood_month" => "moods#mood_month"
   end
 
   # API連携画面

@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   # 標準設定
   allow_browser versions: :modern # 古いブラウザからのアクセスを制限
   stale_when_importmap_changes  # 常に最新のimportmapが読み込まれるようになる
-  
+
   add_flash_types :success, :alert
   before_action :require_login
   helper_method :footer_active?
@@ -38,5 +38,4 @@ class ApplicationController < ActionController::Base
       controller_path.start_with?("support/")
     end
   end
-
 end

@@ -8,6 +8,6 @@ class CreateMoodRecords < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :mood_records, [:user_id, :record_on], unique: true
+    add_index :mood_records, [ :user_id, :record_on ], unique: true
   end
 end

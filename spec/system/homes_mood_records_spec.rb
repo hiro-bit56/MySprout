@@ -406,6 +406,4 @@ RSpec.describe "HomesMoodRecords", type: :system do
       end
     end
   end
-
-  
 end

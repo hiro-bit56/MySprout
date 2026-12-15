@@ -7,6 +7,6 @@ class CreateRatingGuidelines < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
-    add_index :rating_guidelines, [:user_id, :rating_level], unique: true
+    add_index :rating_guidelines, [ :user_id, :rating_level ], unique: true
   end
 end

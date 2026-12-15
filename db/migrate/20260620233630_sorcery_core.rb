@@ -5,7 +5,7 @@ class SorceryCore < ActiveRecord::Migration[8.1]
       t.string :email,            null: false, index: { unique: true }
       t.string :crypted_password, null: false
       t.string :salt,             null: false
-      
+
       t.timestamps                null: false
     end
   end

@@ -36,7 +36,7 @@ RSpec.describe "Users", type: :system do
 
       it "登録成功時、情報をDBへ保存" do
         input_user
-        
+
         expect { click_button "登録する" }.to change(User, :count).by(1)
         registered_user = User.find_by(email: "test@example.com")
         expect(registered_user).to have_attributes(

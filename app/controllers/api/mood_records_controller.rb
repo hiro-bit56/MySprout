@@ -38,18 +38,18 @@ class Api::MoodRecordsController < ApplicationController
 
   def authenticate_with_api_token
     # Authorization ヘッダーからトークンを取得
-    token = request.headers['Authorization']&.gsub(/^Bearer /, '')
-  
+    token = request.headers["Authorization"]&.gsub(/^Bearer /, "")
+
     unless token
-      render json: { error: 'トークンが必要です' }, status: :unauthorized
+      render json: { error: "トークンが必要です" }, status: :unauthorized
       return
     end
-  
+
     # すべてのユーザーを検索してトークンが一致するか確認
     @current_user = User.find { |user| user.authenticate_api_token(token) }
-  
+
     unless @current_user
-      render json: { error: 'トークンが一致しません。' }, status: :unauthorized
+      render json: { error: "トークンが一致しません。" }, status: :unauthorized
     end
   end
 
