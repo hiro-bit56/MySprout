@@ -5,5 +5,4 @@ class Admin::DashboardsController < Admin::ApplicationController
     authorize :dashboard, policy_class: Admin::DashboardPolicy
     @dashboard = Admin::Dashboard.new
   end
-
 end

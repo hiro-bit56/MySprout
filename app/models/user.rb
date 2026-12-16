@@ -11,7 +11,7 @@ class User < ApplicationRecord
   validates :password, confirmation: true, if: -> { new_record? || changes[:crypted_password] }
   validates :password_confirmation, presence: true, if: -> { new_record? || changes[:crypted_password] }
 
-  # デフォルトの評価の目安を作成  
+  # デフォルトの評価の目安を作成
   def create_default_guidelines
     RatingGuideline.create([
       { user: self, rating_level: :very_good, guideline_text: "なんでもできる気がする\n睡眠時間が短いが、とても活動的" },
@@ -32,7 +32,7 @@ class User < ApplicationRecord
     save!
     api_token
   end
-  
+
   # トークン認証
   def authenticate_api_token(token)
     return false unless api_token_digest

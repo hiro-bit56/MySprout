@@ -6,5 +6,4 @@ class RatingGuideline < ApplicationRecord
 
   validates :guideline_text, presence: true
   validates :rating_level, uniqueness: { scope: :user_id }
-
 end

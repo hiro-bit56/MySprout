@@ -7,9 +7,9 @@ class MoodRecordsController < ApplicationController
   def create
     @mood_record = current_user.mood_records.build(record_params)
     if @mood_record.save
-      redirect_to homes_path, success: t('mood_records.create.success')
+      redirect_to homes_path, success: t("mood_records.create.success")
     else
-      flash.now[:alert] = t('mood_records.create.alert')
+      flash.now[:alert] = t("mood_records.create.alert")
       mood_list
       render :new, status: :unprocessable_entity
     end
@@ -23,9 +23,9 @@ class MoodRecordsController < ApplicationController
   def update
     @mood_record = current_user.mood_records.find(params[:id])
     if @mood_record.update(record_params)
-      redirect_to homes_path, success: t('mood_records.update.success')
+      redirect_to homes_path, success: t("mood_records.update.success")
     else
-      flash.now[:alert] = t('mood_records.update.alert')
+      flash.now[:alert] = t("mood_records.update.alert")
       mood_list
       render :edit, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class MoodRecordsController < ApplicationController
   def destroy
     @mood_record = current_user.mood_records.find(params[:id])
     @mood_record.destroy!
-    redirect_to homes_path, success: t('mood_records.destroy.success'), status: :see_other
+    redirect_to homes_path, success: t("mood_records.destroy.success"), status: :see_other
   end
 
   private

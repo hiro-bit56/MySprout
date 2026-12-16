@@ -4,7 +4,7 @@ class Graph::MoodsController < ApplicationController
     reference_range = reference_on - 29.days..reference_on
     month_graph_data = (reference_range).index_with(nil)
     month_records = current_user.mood_records.where(record_on: reference_range)
-    
+
     # 表示範囲
     first_date = reference_range.begin
     last_date  = reference_range.end
@@ -14,7 +14,7 @@ class Graph::MoodsController < ApplicationController
     month_records.each do |record|
       month_graph_data[record.record_on] = record.read_attribute_before_type_cast(:mood_level)
     end
-    render json: { 
+    render json: {
       formatted_date_range: formatted_date_range,
       month_graph_data: month_graph_data
     }

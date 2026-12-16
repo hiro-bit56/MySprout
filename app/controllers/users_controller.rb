@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  skip_before_action :require_login, only: [:new, :create]
+  skip_before_action :require_login, only: %i[new create]
   before_action :if_logged_in, only: %i[new create]
 
   def new
@@ -11,9 +11,9 @@ class UsersController < ApplicationController
     if @user.save
       # デフォルトの評価の目安を作成
       @user.create_default_guidelines
-      redirect_to login_path, success: t('users.create.success'), status: :see_other
+      redirect_to login_path, success: t("users.create.success"), status: :see_other
     else
-      flash.now[:alert] = t('users.create.alert')
+      flash.now[:alert] = t("users.create.alert")
       render :new, status: :unprocessable_entity
     end
   end
@@ -21,6 +21,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.expect(user: [:name, :email, :password, :password_confirmation])
+    params.expect(user: [ :name, :email, :password, :password_confirmation ])
   end
 end

@@ -28,13 +28,13 @@ class HomesController < ApplicationController
 
   def year_params
     # 空のパラメータを許可するためにpermitのみを使用
-    tmp = params.permit(date: [:year]).dig(:date, :year)
+    tmp = params.permit(date: [ :year ]).dig(:date, :year)
     # データが空の場合はnilが欲しいため三項演算子使用(.to_iはnilだと0を返す)
     tmp.nil? ? nil:tmp.to_i
   end
 
   def month_params
-    tmp = params.permit(date: [:month]).dig(:date, :month)
+    tmp = params.permit(date: [ :month ]).dig(:date, :month)
     tmp.nil? ? nil:tmp.to_i
   end
 end
