@@ -39,6 +39,8 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing"
+# 上記のバージョン変更により、今まで自動ダウンロードが手動ダウンロードになったため追加
+gem "ruby-vips"
 
 # 「rails new」実行後に追加したGem
 gem "sorcery"
