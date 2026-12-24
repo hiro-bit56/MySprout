@@ -14,7 +14,7 @@ ja:
     submit:
       login: ログイン
       search: 検索
-      record_create: 記録する
+      record_create: 記録
       record_update: 上書き
       feed_back: 送信する
     mood_level:
@@ -55,16 +55,16 @@ ja:
       success: ログアウトしました
   homes:
     index:
+      new: 登録
       edit: 編集
-      delete: 削除
   mood_records:
     new:
-      title: 記録
+      title: 記録(新規)
     create:
       success: 記録に成功しました。
       alert: 記録に失敗しました。
     edit:
-      title: 記録の編集
+      title: 記録(編集)
     update:
       success: 上書きに成功しました。
       alert: 上書きに失敗しました。

@@ -33,28 +33,43 @@
 <%# 未完成の機能なので非表示 %>
 <%# render "rating_guideline/rating_guideline" %>
 
-<div class="w-full py-2 rounded-lg bg-[#ffffff]">
+<div class="w-full mb-5 py-5 rounded-lg bg-[#ffffff]">
   <div class="mb-3">
     <h1 class="text-center text-[20px]">
-      <%= "#{@year}年#{@month}月の記録" %>
+      <%= "直近の記録" %>
+    </h1>
+  </div>
+  <div class="w-full">
+    <% @record_week.each do |record| %>
+      <%= render partial: "view_week", locals: { record: record } %>
+    <% end %>
+  </div>
+</div>
+
+<div class="w-full mb-5 py-2 rounded-lg bg-[#ffffff]">
+  <div class="mb-3">
+    <h1 class="text-center text-[20px]">
+      <%= "記録検索" %>
     </h1>
   </div>
   <div class="w-full mb-3">
     <%= form_with url: homes_path, method: :get do |f| %>
       <div class="flex w-[230px] justify-between mx-auto">
         <div class="rounded-lg px-2 bg-[#808080]/20">
-          <%= select_year(Date.current, start_year: Date.current.year, end_year: Date.current.year-5 ) %>
+          <%= select_year(@year || nil, start_year: Date.current.year, end_year: Date.current.year-5, include_blank: true ) %>
         </div>
         <div class="rounded-lg px-2 bg-[#808080]/20">
-          <%= select_month(Date.current) %>
+          <%= select_month(@month || nil, include_blank: true) %>
         </div>
         <%= f.submit t("defaults.submit.search"), class: "bg-[#98d98e]/50 px-2 rounded-lg" %>
       </div>
     <% end %>
   </div>
-  <div class="w-full">
-    <% @month_records.each do |record| %>
-      <%= render partial: "records", locals: { record: record } %>
-    <% end %>
-  </div>
+  <% if @record_month.present? %>
+    <div class="w-full">
+      <% @record_month.each do |record| %>
+        <%= render partial: "view_month", locals: { record: record } %>
+      <% end %>
+    </div>
+  <% end %>
 </div>
