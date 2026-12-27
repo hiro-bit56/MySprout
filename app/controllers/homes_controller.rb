@@ -13,7 +13,7 @@ class HomesController < ApplicationController
     @year = year_params
     @month = month_params
     date_range_week = (Date.current - 6.days)..Date.current
-  
+
     # データの取得
     mood_records_week = current_user.mood_records.where(record_on: date_range_week).index_by(&:record_on)
     # 表示用データ作成

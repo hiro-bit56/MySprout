@@ -158,6 +158,4 @@ RSpec.describe "HomeViewRecords", type: :system do
       end
     end
   end
-
 end
-

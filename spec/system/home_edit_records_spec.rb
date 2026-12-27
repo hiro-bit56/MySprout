@@ -330,6 +330,4 @@ RSpec.describe "HomeEditRecords", type: :system do
       end
     end
   end
-
-  
 end

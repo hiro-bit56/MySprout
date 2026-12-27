@@ -689,5 +689,3 @@ RSpec.describe "HomesNewRecords", type: :system do
     end
   end
 end
-
-
