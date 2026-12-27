@@ -6,7 +6,7 @@
   </div>
   <div>
     <% if @today_mood %>
-      <div class="flex">
+      <div id="day-record" class="flex">
         <div class="flex flex-row mx-auto">
           <%= image_tag("mood_icon/#{@today_mood.mood_level}.svg", size: "30") %>
           <p class="text-[30px]"><%= t("defaults.mood_level.#{@today_mood.mood_level}") %></p>
@@ -46,7 +46,7 @@
   </div>
 </div>
 
-<div class="w-full mb-5 py-2 rounded-lg bg-[#ffffff]">
+<div id="view-month-record" class="w-full mb-5 py-2 rounded-lg bg-[#ffffff]">
   <div class="mb-3">
     <h1 class="text-center text-[20px]">
       <%= "記録検索" %>

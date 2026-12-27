@@ -66,8 +66,8 @@ ja:
     edit:
       title: 記録(編集)
     update:
-      success: 上書きに成功しました。
-      alert: 上書きに失敗しました。
+      success: 編集に成功しました。
+      alert: 編集に失敗しました。
     destroy:
       success: 削除に成功しました。
   feed_backs:
