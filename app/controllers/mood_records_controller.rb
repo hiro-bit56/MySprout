@@ -1,6 +1,6 @@
 class MoodRecordsController < ApplicationController
   def new
-    @mood_record = MoodRecord.new
+    @mood_record = MoodRecord.new(record_on: params[:record_on])
     mood_list
   end
 

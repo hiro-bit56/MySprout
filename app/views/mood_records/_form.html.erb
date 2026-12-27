@@ -1,6 +1,6 @@
 <%= form_with model: @mood_record do |f| %>
   <div class="flex mb-5">
-    <%= f.date_field :record_on, class: "p-2 mx-auto rounded-lg bg-[#98d98e]/50" %>
+    <%= f.date_field :record_on, readonly: true, class: "p-2 mx-auto rounded-lg bg-[#808080]/20" %>
   </div>
   <div class="flex w-full mb-2">
     <div class="mx-auto">

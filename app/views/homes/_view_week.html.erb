@@ -1,0 +1,26 @@
+<div id="week-record-<%= record.record_on.day %>日" class="flex w-9/10 mx-auto mb-3 p-1 rounded-lg bg-[#808080]/5">
+  <p>
+    <%= record.record_on.strftime("%d日") %>
+  </p>
+  <div>
+    <% if record.mood_level.present? %>
+      <div class="ml-5">
+        <p>
+          <%= t("defaults.mood_level.#{record.mood_level}") %>
+        </p>
+        <%= image_tag("mood_icon/#{record.mood_level}.svg",size: "30") %>
+      </div>
+    <% end %>
+    <div></div>
+    <div></div>
+  </div>
+  <% if record.id.present? %>
+    <div class="flex ml-auto mr-2 w-[50px] h-[50px] ">
+      <%= link_to t("homes.index.edit"), edit_mood_record_path(record), class: "flex bg-[#98d98e]/30 w-full rounded-lg items-center justify-center" %>
+    </div>
+  <% else %>
+    <div class="flex ml-auto mr-2 w-[50px] h-[50px] ">
+      <%= link_to t("homes.index.new"), new_mood_record_path(record_on: record.record_on), class: "flex bg-[#98d98e]/30 w-full rounded-lg items-center justify-center" %>
+    </div>
+  <% end %>
+</div>

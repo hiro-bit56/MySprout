@@ -27,9 +27,9 @@ class ApplicationController < ActionController::Base
   def footer_active?(section)
     case section
     when :home
-      controller_path == "homes"
-    when :record
-      controller_path == "mood_records"
+      controller_path == "homes" || controller_path == "mood_records"
+    when :memo
+      controller_path == "memo"
     when :graph
       controller_path.start_with?("graph/")
     when :link
